@@ -2,6 +2,16 @@
 
 A Next.js web application that provides daily overviews of arXiv cs.AI papers with AI-generated summaries, intelligent scoring, and deep technical analysis.
 
+A small web app that lets you **“catch up” on a day of arXiv cs.AI papers**:
+
+- Pick a date.
+- See a summary of that day’s AI research (problem, method, what’s new).
+- Click **Deep dive** on a paper to get a **technical summary from the full PDF** (problem, method, experiments, key concepts & takeaways).
+
+Built as a personal learning tool
+
+![Project Preview](public/images/preview.png)
+
 ![Next.js](https://img.shields.io/badge/Next.js-14+-black?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue?style=flat-square&logo=typescript)
 ![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4.1-green?style=flat-square&logo=openai)
@@ -9,10 +19,11 @@ A Next.js web application that provides daily overviews of arXiv cs.AI papers wi
 ## ✨ Features
 
 ### 📊 Daily Paper Digests
-- Browse arXiv cs.AI papers by submission date
+- Fetches all `cs.AI` papers for a given date from arXiv.
+- Uses an LLM (OpenAI `gpt-4.1-mini`) to create concise but technical summaries.
 - Automatic categorization (Method, Theory, Application, Survey, Dataset/Benchmark)
 - Novelty and importance scoring (1-5 scale)
-- College-level summaries optimized for advanced undergraduates
+- College-level summaries
 - Thematic overview with narrative summaries
 - Top papers highlighted based on scores
 
@@ -27,13 +38,6 @@ A Next.js web application that provides daily overviews of arXiv cs.AI papers wi
   - Theory insights (when applicable)
   - Limitations and future work
   - Key concepts and takeaways
-
-### 🏫 MIT Affiliation Detection
-- Identifies papers with MIT-affiliated authors
-- Two-pass detection:
-  1. Fast heuristic text search
-  2. OpenAlex API verification via arXiv ID
-- Filter papers to show only MIT-authored work
 
 ### ⚡ Performance & Caching
 - SQLite database caching for instant repeated queries
@@ -319,6 +323,12 @@ CREATE TABLE IF NOT EXISTS daily_summaries (
 - Try dates from 2-3 days ago for more results
 - The arXiv API may occasionally be slow or unavailable
 
+## Future ideas:
+- multiple-day view
+- trends: tag frequency over time
+- model selector
+- ask questions about a specific paper using RAG-style query
+
 ## 📄 License
 
 MIT
@@ -330,5 +340,3 @@ MIT
 - [OpenAI](https://openai.com/) for GPT-4.1-mini API
 
 ---
-
-**Built with ❤️ for the AI research community**
